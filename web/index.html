@@ -49,7 +49,30 @@ const carBody=new THREE.Mesh(new THREE.BoxGeometry(2.4,.75,4.4),mat(0xb6322d,.45
 const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.85,.8,2.1),mat(0x263d49,.3));cabin.position.set(0,1.48,-.25);cabin.castShadow=true;car.add(cabin);
 const wheels=[];for(const x of [-1.18,1.18])for(const z of [-1.35,1.35]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.28,16),mat(0x151719));wh.rotation.z=Math.PI/2;wh.position.set(x,.43,z);wh.castShadow=true;car.add(wh);wheels.push(wh)}
 function collides(x,z){return colliders.some(c=>Math.abs(x-c.x)<c.w/2+.7&&Math.abs(z-c.z)<c.d/2+.7)}
-// First playable city mission: reach the central plaza checkpoint.
+
+// Living city: pedestrians follow sidewalk routes and turn at corners.
+const pedestrians=[];
+const pedestrianColors=[0x287b83,0x9a593d,0x66518d,0x9a8a37,0x4d657c,0x8b4e63];
+function makePedestrian(index){
+  const npc=new THREE.Group();
+  const shirt=mat(pedestrianColors[index%pedestrianColors.length]);
+  const skin=mat(0xb98261);
+  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.62,4,8),shirt);torso.position.y=1.05;torso.castShadow=true;npc.add(torso);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),skin);head.position.y=1.62;head.castShadow=true;npc.add(head);
+  const legs=[];
+  for(const x of [-.12,.12]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.095,.42,3,6),mat(0x30343a));leg.position.set(x,.43,0);npc.add(leg);legs.push(leg)}
+  scene.add(npc);
+  const routes=[
+    [new THREE.Vector3(-5,0,-48),new THREE.Vector3(5,0,-48),new THREE.Vector3(5,0,-72),new THREE.Vector3(-5,0,-72)],
+    [new THREE.Vector3(48,0,-5),new THREE.Vector3(48,0,5),new THREE.Vector3(72,0,5),new THREE.Vector3(72,0,-5)],
+    [new THREE.Vector3(-48,0,5),new THREE.Vector3(-48,0,-5),new THREE.Vector3(-72,0,-5),new THREE.Vector3(-72,0,5)],
+    [new THREE.Vector3(5,0,48),new THREE.Vector3(-5,0,48),new THREE.Vector3(-5,0,72),new THREE.Vector3(5,0,72)]
+  ];
+  const route=routes[index%routes.length];const start=index%route.length;
+  npc.position.copy(route[start]);pedestrians.push({npc,legs,route,target:(start+1)%route.length,phase:index*.7,speed:1.25+(index%3)*.22});
+}
+for(let i=0;i<12;i++)makePedestrian(i);
+\n// First playable city mission: reach the central plaza checkpoint.
 const missionTarget=new THREE.Vector3(-62,0,-62);
 const beacon=new THREE.Group();beacon.position.copy(missionTarget);scene.add(beacon);
 const ring=new THREE.Mesh(new THREE.TorusGeometry(4.2,.22,10,48),new THREE.MeshStandardMaterial({color:0xffbd45,emissive:0xff8a00,emissiveIntensity:2}));
