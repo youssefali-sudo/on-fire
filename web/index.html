@@ -9,7 +9,7 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div class="hud"><div class="panel brand"><b>ON FIRE</b><small>OPEN CITY · 3D PROTOTYPE</small></div><div class="panel info" id="status">الحالة: <strong>استكشاف المدينة</strong><br>المركبة: <strong id="vehicle">على الأقدام</strong></div><div class="panel help">WASD / الأسهم للحركة · Shift للجري · E ركوب/نزول السيارة · اسحب الشاشة لتدوير الكاميرا</div><div class="top-actions"><button class="btn" id="reset">إعادة الظهور</button></div></div>
+<div class="hud"><div class="panel brand"><b>ON FIRE</b><small>OPEN CITY · 3D PROTOTYPE</small></div><div class="panel info" id="status">الحالة: <strong>استكشاف المدينة</strong><br>المركبة: <strong id="vehicle">على الأقدام</strong><br>المهمة: <strong id="missionStatus">لم تبدأ</strong></div><div class="panel help">WASD / الأسهم للحركة · Shift للجري · E ركوب/نزول السيارة · اسحب الشاشة لتدوير الكاميرا</div><div class="top-actions"><button class="btn" id="reset">إعادة الظهور</button></div></div>
 <div class="toast" id="toast">مدينة 3D تجريبية — اقترب من السيارة واضغط E لقيادتها</div>
 <div class="mobile"><div class="stick" id="stick"><div class="nub" id="nub"></div></div><button class="drive" id="action">تفاعل</button></div>
 <div class="overlay" id="start"><div class="modal"><div class="eyebrow">A NEW CITY IS WAITING</div><h1>ON <span style="color:var(--gold)">FIRE</span></h1><p>أول خطوة في عالم ON FIRE المفتوح: مدينة ثلاثية الأبعاد، شخصية بمنظور الشخص الثالث، شوارع ومبانٍ، وسيارة قابلة للقيادة. هذه نسخة تأسيسية قابلة للتطوير وليست لعبة AAA مكتملة بعد.</p><button class="btn primary" id="play">ادخل المدينة 3D</button></div></div>
@@ -49,10 +49,19 @@ const carBody=new THREE.Mesh(new THREE.BoxGeometry(2.4,.75,4.4),mat(0xb6322d,.45
 const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.85,.8,2.1),mat(0x263d49,.3));cabin.position.set(0,1.48,-.25);cabin.castShadow=true;car.add(cabin);
 const wheels=[];for(const x of [-1.18,1.18])for(const z of [-1.35,1.35]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.28,16),mat(0x151719));wh.rotation.z=Math.PI/2;wh.position.set(x,.43,z);wh.castShadow=true;car.add(wh);wheels.push(wh)}
 function collides(x,z){return colliders.some(c=>Math.abs(x-c.x)<c.w/2+.7&&Math.abs(z-c.z)<c.d/2+.7)}
+// First playable city mission: reach the central plaza checkpoint.
+const missionTarget=new THREE.Vector3(-62,0,-62);
+const beacon=new THREE.Group();beacon.position.copy(missionTarget);scene.add(beacon);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(4.2,.22,10,48),new THREE.MeshStandardMaterial({color:0xffbd45,emissive:0xff8a00,emissiveIntensity:2}));
+ring.rotation.x=Math.PI/2;ring.position.y=.35;beacon.add(ring);
+const beam=new THREE.Mesh(new THREE.CylinderGeometry(.18,.65,10,12,1,true),new THREE.MeshBasicMaterial({color:0xffbd45,transparent:true,opacity:.22,side:THREE.DoubleSide}));
+beam.position.y=5;beacon.add(beam);
+const missionLabel=document.createElement('div');missionLabel.className='panel';missionLabel.style.cssText='position:fixed;z-index:3;top:94px;right:14px;max-width:230px;font-size:12px;line-height:1.8;pointer-events:none';missionLabel.innerHTML='<b style="color:#ffbd45">المهمة 01</b><br>اذهب إلى ساحة المدينة';document.body.appendChild(missionLabel);
+let missionDone=false;
 let active=false,inCar=false,keys={},joy={x:0,y:0},drag=false,lastX=0,yaw=0,camYaw=0,camPitch=.25,velocity=0,carYaw=0;
 function nearestCar(){return Math.hypot(player.position.x-car.position.x,player.position.z-car.position.z)<5}
 function interact(){if(!active)return;if(!inCar&&nearestCar()){inCar=true;player.visible=false;$('vehicle').textContent='سيارة';$('toast').textContent='أنت تقود الآن — WASD للتحكم، E للنزول'}else if(inCar){inCar=false;player.visible=true;player.position.set(car.position.x+3,0,car.position.z);$('vehicle').textContent='على الأقدام';$('toast').textContent='خرجت من السيارة'}}
-function reset(){inCar=false;player.visible=true;player.position.set(0,0,24);car.position.set(7,0,20);carYaw=0;car.rotation.y=0;velocity=0;$('vehicle').textContent='على الأقدام'}
+function reset(){missionDone=false;missionLabel.innerHTML='<b style="color:#ffbd45">المهمة 01</b><br>اذهب إلى ساحة المدينة';$('missionStatus').textContent='لم تبدأ';inCar=false;player.visible=true;player.position.set(0,0,24);car.position.set(7,0,20);carYaw=0;car.rotation.y=0;velocity=0;$('vehicle').textContent='على الأقدام'}
 $('play').onclick=()=>{$('start').style.display='none';active=true};
 $('reset').onclick=reset;$('action').onclick=interact;
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='e')interact()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
@@ -61,7 +70,9 @@ const stick=$('stick'),nub=$('nub');let stickOn=false;stick.addEventListener('po
 const clock=new THREE.Clock();const forward=new THREE.Vector3(),right=new THREE.Vector3(),desired=new THREE.Vector3(),camTarget=new THREE.Vector3(),camOffset=new THREE.Vector3();
 function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.04);if(active){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y;let side=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;
 if(inCar){let accel=f*22;velocity+=accel*dt;velocity*=Math.pow(.985,dt*60);velocity=THREE.MathUtils.clamp(velocity,-12,30);carYaw-=side*dt*(Math.abs(velocity)*.055+.3);car.rotation.y=carYaw;car.position.x+=Math.sin(carYaw)*velocity*dt;car.position.z+=Math.cos(carYaw)*velocity*dt;if(collides(car.position.x,car.position.z)){car.position.x-=Math.sin(carYaw)*velocity*dt;car.position.z-=Math.cos(carYaw)*velocity*dt;velocity=0}for(const wh of wheels)wh.rotation.x+=velocity*dt;player.position.copy(car.position)}else{const speed=keys.shift?13:7;const angle=camYaw;forward.set(-Math.sin(angle),0,-Math.cos(angle));right.set(Math.cos(angle),0,-Math.sin(angle));desired.set(0,0,0).addScaledVector(forward,f).addScaledVector(right,side);if(desired.lengthSq()>1)desired.normalize();const nx=player.position.x+desired.x*speed*dt,nz=player.position.z+desired.z*speed*dt;if(!collides(nx,player.position.z))player.position.x=nx;if(!collides(player.position.x,nz))player.position.z=nz;if(desired.lengthSq()>.01){player.rotation.y=Math.atan2(desired.x,desired.z);player.children[0].position.y=1.25+Math.sin(clock.elapsedTime*12)*.035}}}
-const focus=inCar?car:player;camTarget.set(focus.position.x,focus.position.y+(inCar?1.5:1.3),focus.position.z);const distance=inCar?11:8;camOffset.set(Math.sin(camYaw)*distance,3.4+camPitch*5,Math.cos(camYaw)*distance);camera.position.lerp(camTarget.clone().add(camOffset),1-Math.pow(.001,dt));camera.lookAt(camTarget);
+const focus=inCar?car:player;
+if(!missionDone){const distance=focus.position.distanceTo(missionTarget);$('missionStatus').textContent=distance.toFixed(0)+' م';missionLabel.innerHTML='<b style="color:#ffbd45">المهمة 01</b><br>اذهب إلى ساحة المدينة<br><span style="color:#ffcf77">المسافة: '+Math.round(distance)+' متر</span>';ring.rotation.z+=dt*.65;ring.scale.setScalar(1+Math.sin(clock.elapsedTime*3)*.07);if(distance<7){missionDone=true;$('missionStatus').textContent='مكتملة';missionLabel.innerHTML='<b style="color:#8ee6a5">تم إنجاز المهمة!</b><br>وصلت إلى ساحة المدينة';$('toast').textContent='أحسنت! أنجزت أول مهمة في ON FIRE';}}
+camTarget.set(focus.position.x,focus.position.y+(inCar?1.5:1.3),focus.position.z);const distance=inCar?11:8;camOffset.set(Math.sin(camYaw)*distance,3.4+camPitch*5,Math.cos(camYaw)*distance);camera.position.lerp(camTarget.clone().add(camOffset),1-Math.pow(.001,dt));camera.lookAt(camTarget);
 const near=nearestCar()&&!inCar;$('toast').textContent=inCar?'قيادة السيارة · E للنزول':near?'اضغط E أو تفاعل لركوب السيارة':'استكشف المدينة · اقترب من السيارة لقيادتها';
 renderer.render(scene,camera)}
 tick();
