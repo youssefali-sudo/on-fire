@@ -9,10 +9,10 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div class="hud"><div class="panel brand"><b>ON FIRE</b><small>OPEN CITY · 3D PROTOTYPE</small></div><div class="panel info" id="status">الحالة: <strong>استكشاف المدينة</strong><br>المركبة: <strong id="vehicle">على الأقدام</strong><br>المهمة: <strong id="missionStatus">لم تبدأ</strong></div><div class="panel help">WASD / الأسهم للحركة · Shift للجري · E ركوب/نزول السيارة · اسحب الشاشة لتدوير الكاميرا</div><div class="top-actions"><button class="btn" id="reset">إعادة الظهور</button></div></div>
-<div class="toast" id="toast">مدينة 3D تجريبية — اقترب من السيارة واضغط E لقيادتها</div>
+<div class="hud"><div class="panel brand"><b>ON FIRE</b><small>OPEN WORLD · CITY LIFE</small></div><div class="panel info" id="status">الحالة: <strong>استكشاف المدينة</strong><br>المركبة: <strong id="vehicle">على الأقدام</strong><br>المهمة: <strong id="missionStatus">لم تبدأ</strong></div><div class="panel help">WASD / الأسهم للحركة · Shift للجري · E تفاعل/ركوب/نزول · اسحب الشاشة لتدوير الكاميرا</div><div class="top-actions"><button class="btn" id="reset">إعادة الظهور</button></div></div>
+<div class="toast" id="toast">ON FIRE · مدينة مفتوحة — استكشف، قد السيارة، وتفاعل مع السكان</div>
 <div class="mobile"><div class="stick" id="stick"><div class="nub" id="nub"></div></div><button class="drive" id="action">تفاعل</button></div>
-<div class="overlay" id="start"><div class="modal"><div class="eyebrow">A NEW CITY IS WAITING</div><h1>ON <span style="color:var(--gold)">FIRE</span></h1><p>أول خطوة في عالم ON FIRE المفتوح: مدينة ثلاثية الأبعاد، شخصية بمنظور الشخص الثالث، شوارع ومبانٍ، وسيارة قابلة للقيادة. هذه نسخة تأسيسية قابلة للتطوير وليست لعبة AAA مكتملة بعد.</p><button class="btn primary" id="play">ادخل المدينة 3D</button></div></div>
+<div class="overlay" id="start"><div class="modal"><div class="eyebrow">A NEW CITY IS WAITING</div><h1>ON <span style="color:var(--gold)">FIRE</span></h1><p>عالم ON FIRE مفتوح للاستكشاف: قد السيارات، قابل سكان المدينة، وأنجز مهاماً عبر أحياء مختلفة. استكشف المدينة بطريقتك واصنع تقدمك.</p><button class="btn primary" id="play">ادخل المدينة 3D</button></div></div>
 <script type="module">
 import * as THREE from 'three';
 const $=id=>document.getElementById(id);
@@ -71,7 +71,30 @@ function makePedestrian(index){
   const route=routes[index%routes.length];const start=index%route.length;
   npc.position.copy(route[start]);pedestrians.push({npc,legs,route,target:(start+1)%route.length,phase:index*.7,speed:1.25+(index%3)*.22});
 }
+
 for(let i=0;i<12;i++)makePedestrian(i);
+
+// Civilian traffic circulating through the four main avenues.
+const traffic=[];
+const trafficRoute=[new THREE.Vector3(-62,0,-62),new THREE.Vector3(62,0,-62),new THREE.Vector3(62,0,62),new THREE.Vector3(-62,0,62)];
+const trafficLengths=trafficRoute.map((p,i)=>p.distanceTo(trafficRoute[(i+1)%4]));
+const trafficLoop=trafficLengths.reduce((a,b)=>a+b,0);
+function makeTrafficCar(i){
+ const g=new THREE.Group(),paint=mat([0x286b8b,0x9b3d32,0xb9a34b,0x4c6657,0x555c70,0xd2d2c9][i%6],.42);
+ const shell=new THREE.Mesh(new THREE.BoxGeometry(1.9,.62,3.6),paint);shell.position.y=.68;shell.castShadow=true;g.add(shell);
+ const glass=new THREE.Mesh(new THREE.BoxGeometry(1.48,.62,1.65),mat(0x263f4b,.25));glass.position.set(0,1.2,-.18);g.add(glass);
+ for(const x of [-.96,.96])for(const z of [-1.12,1.12]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.2,12),mat(0x17191c));w.rotation.z=Math.PI/2;w.position.set(x,.34,z);g.add(w)}
+ scene.add(g);traffic.push({g,offset:i*trafficLoop/8,speed:5.5+(i%4)*1.1});
+}
+for(let i=0;i<8;i++)makeTrafficCar(i);
+function updateTraffic(dt){
+ for(const v of traffic){
+  v.offset=(v.offset+v.speed*dt)%trafficLoop;let d=v.offset,seg=0;
+  while(seg<3&&d>trafficLengths[seg]){d-=trafficLengths[seg];seg++}
+  const a=trafficRoute[seg],b=trafficRoute[(seg+1)%4],t=d/trafficLengths[seg];
+  v.g.position.lerpVectors(a,b,t);v.g.position.y=0;v.g.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);
+ }
+}
 \n// First playable city mission: reach the central plaza checkpoint.
 const missionTarget=new THREE.Vector3(-62,0,-62);
 const beacon=new THREE.Group();beacon.position.copy(missionTarget);scene.add(beacon);
@@ -91,7 +114,7 @@ addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCa
 renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX});addEventListener('pointerup',()=>drag=false);addEventListener('pointermove',e=>{if(drag){camYaw-=(e.clientX-lastX)*.005;lastX=e.clientX;camPitch=Math.max(-.05,Math.min(.7,camPitch+e.movementY*.001))}});
 const stick=$('stick'),nub=$('nub');let stickOn=false;stick.addEventListener('pointerdown',e=>{stickOn=true;stick.setPointerCapture(e.pointerId);joyMove(e)});stick.addEventListener('pointermove',e=>{if(stickOn)joyMove(e)});function joyMove(e){const r=stick.getBoundingClientRect();let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,l=Math.hypot(x,y),m=38;if(l>m){x=x/l*m;y=y/l*m}joy={x:x/m,y:y/m};nub.style.transform='translate('+x+'px,'+y+'px)'}function joyStop(){stickOn=false;joy={x:0,y:0};nub.style.transform=''}['pointerup','pointercancel','lostpointercapture'].forEach(e=>stick.addEventListener(e,joyStop));
 const clock=new THREE.Clock();const forward=new THREE.Vector3(),right=new THREE.Vector3(),desired=new THREE.Vector3(),camTarget=new THREE.Vector3(),camOffset=new THREE.Vector3();
-function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.04);if(active){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y;let side=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;
+function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.04);if(active){updateTraffic(dt);for(const p of pedestrians){const target=p.route[p.target],delta=target.clone().sub(p.npc.position),dist=delta.length();if(dist<.7){p.target=(p.target+1)%p.route.length}else{delta.normalize();p.npc.position.addScaledVector(delta,p.speed*dt);p.npc.rotation.y=Math.atan2(delta.x,delta.z);p.legs[0].rotation.x=Math.sin(clock.elapsedTime*8+p.phase)*.45;p.legs[1].rotation.x=-Math.sin(clock.elapsedTime*8+p.phase)*.45;}}let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y;let side=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;
 if(inCar){let accel=f*22;velocity+=accel*dt;velocity*=Math.pow(.985,dt*60);velocity=THREE.MathUtils.clamp(velocity,-12,30);carYaw-=side*dt*(Math.abs(velocity)*.055+.3);car.rotation.y=carYaw;car.position.x+=Math.sin(carYaw)*velocity*dt;car.position.z+=Math.cos(carYaw)*velocity*dt;if(collides(car.position.x,car.position.z)){car.position.x-=Math.sin(carYaw)*velocity*dt;car.position.z-=Math.cos(carYaw)*velocity*dt;velocity=0}for(const wh of wheels)wh.rotation.x+=velocity*dt;player.position.copy(car.position)}else{const speed=keys.shift?13:7;const angle=camYaw;forward.set(-Math.sin(angle),0,-Math.cos(angle));right.set(Math.cos(angle),0,-Math.sin(angle));desired.set(0,0,0).addScaledVector(forward,f).addScaledVector(right,side);if(desired.lengthSq()>1)desired.normalize();const nx=player.position.x+desired.x*speed*dt,nz=player.position.z+desired.z*speed*dt;if(!collides(nx,player.position.z))player.position.x=nx;if(!collides(player.position.x,nz))player.position.z=nz;if(desired.lengthSq()>.01){player.rotation.y=Math.atan2(desired.x,desired.z);player.children[0].position.y=1.25+Math.sin(clock.elapsedTime*12)*.035}}}
 const focus=inCar?car:player;
 if(!missionDone){const distance=focus.position.distanceTo(missionTarget);$('missionStatus').textContent=distance.toFixed(0)+' م';missionLabel.innerHTML='<b style="color:#ffbd45">المهمة 01</b><br>اذهب إلى ساحة المدينة<br><span style="color:#ffcf77">المسافة: '+Math.round(distance)+' متر</span>';ring.rotation.z+=dt*.65;ring.scale.setScalar(1+Math.sin(clock.elapsedTime*3)*.07);if(distance<7){missionDone=true;$('missionStatus').textContent='مكتملة';missionLabel.innerHTML='<b style="color:#8ee6a5">تم إنجاز المهمة!</b><br>وصلت إلى ساحة المدينة';$('toast').textContent='أحسنت! أنجزت أول مهمة في ON FIRE';}}
