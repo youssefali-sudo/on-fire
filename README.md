@@ -1,35 +1,42 @@
 # ON FIRE
 
-A mobile-first, third-person multiplayer battle royale prototype built with Unity.
+An original, mobile-first third-person battle-royale game prototype built with Unity.
 
-> Original project identity and assets. ON FIRE is inspired by the broad battle-royale genre; it does not use Free Fire branding, maps, characters, UI, audio, or other proprietary assets.
+> ON FIRE uses its own identity and planned assets. It does not copy Free Fire's proprietary maps, characters, branding, interface, audio, or game files.
 
-## Project goals
+## Game direction
+- Android-first 3D third-person experience.
+- Offline practice mode as the first playable target.
+- Local multiplayer over Wi-Fi / phone hotspot as a later milestone.
+- Online matchmaking after local networking is stable.
+- Original island, characters, outfits, and visual identity.
 
-- Android-first 3D third-person gameplay.
-- Offline practice against bots.
-- Local multiplayer over the same Wi-Fi network or a phone hotspot, with no internet requirement.
-- Online multiplayer as a later milestone.
-- Performance-conscious visuals for a range of Android devices.
+## Repository status
 
-## Current status
+The repository now contains:
+- Player movement and health foundations.
+- Character catalog, outfit selection, and primitive character preview.
+- An original procedural tropical island prototype with named locations, roads, hills, vegetation placeholders, and spawn areas.
+- Third-person follow-camera component.
+- Touch joystick movement component.
+- Local match countdown and timed practice-match state.
+- Setup and architecture documentation.
 
-This repository contains the initial project architecture and gameplay foundations. It is **not yet a finished game or installable APK**. The Unity Editor and Android Build Support are required to import, test, and build the Unity project.
+**This is still a development prototype, not a finished game.** The Unity project has not yet been imported and compiled in the Unity Editor in this workflow. There is no verified Android APK, final 3D art, complete bot mode, or working LAN/online multiplayer yet.
 
-## Getting started
+## Key files
+- [Game design](docs/GAME_DESIGN.md)
+- [Networking plan](docs/NETWORKING.md)
+- [Island map setup](Assets/ONFIRE/Docs/WORLD_BLOCKOUT.md)
+- [Playable prototype setup](Assets/ONFIRE/Docs/PLAYABLE_PROTOTYPE_SETUP.md)
+- [Character selection setup](Assets/ONFIRE/Docs/CHARACTER_SELECTION_SETUP.md)
 
-1. Install a supported Unity 6 LTS release (or the exact version selected in a future project settings commit).
-2. Add Android Build Support, Android SDK & NDK Tools, and OpenJDK through Unity Hub.
-3. Open the repository root in Unity Hub.
-4. Open the scene under `Assets/ONFIRE/Scenes` once the first playable scene is added.
+## Next release gates
+1. Create and pin the Unity project version and package manifest.
+2. Add a real test scene and wire player, camera, island, EventSystem, and touch UI.
+3. Compile and fix all Unity errors.
+4. Complete offline practice systems and bot navigation.
+5. Implement and test local Wi-Fi room hosting and synchronization.
+6. Optimize the island and build/test Android APKs on physical devices.
 
-## Planned milestones
-
-1. Playable third-person movement and camera.
-2. Small greybox test arena and touch controls.
-3. Basic match loop, health, and safe-zone prototype.
-4. Local Wi-Fi / hotspot rooms and synchronized gameplay.
-5. Bots, content, optimization, and Android builds.
-6. Online matchmaking and account progression.
-
-See [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md) and [docs/NETWORKING.md](docs/NETWORKING.md).
+Do not treat source files committed to GitHub as proof that a build has passed.
