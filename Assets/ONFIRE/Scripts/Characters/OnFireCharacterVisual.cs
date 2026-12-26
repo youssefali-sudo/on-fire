@@ -32,6 +32,12 @@ namespace ONFIRE.Characters
             Part("LeftArm", PrimitiveType.Capsule, new Vector3(-.49f,1.38f,0), new Vector3(.2f,.48f,.22f), jacket);
             Part("RightArm", PrimitiveType.Capsule, new Vector3(.49f,1.38f,0), new Vector3(.2f,.48f,.22f), jacket);
             Part("ChestMark", PrimitiveType.Cube, new Vector3(0,1.55f,.195f), new Vector3(.25f,.12f,.025f), trim);
+            Part("Belt", PrimitiveType.Cube, new Vector3(0,1.02f,.02f), new Vector3(.58f,.12f,.42f), dark);
+            Part("Backpack", PrimitiveType.Cube, new Vector3(0,1.48f,-.27f), new Vector3(.48f,.58f,.2f), pants);
+            Part("ShoulderL", PrimitiveType.Sphere, new Vector3(-.48f,1.72f,0), new Vector3(.27f,.2f,.27f), trim);
+            Part("ShoulderR", PrimitiveType.Sphere, new Vector3(.48f,1.72f,0), new Vector3(.27f,.2f,.27f), trim);
+            Part("KneeL", PrimitiveType.Cube, new Vector3(-.2f,.52f,.22f), new Vector3(.22f,.18f,.08f), dark);
+            Part("KneeR", PrimitiveType.Cube, new Vector3(.2f,.52f,.22f), new Vector3(.22f,.18f,.08f), dark);
             Part("BootL", PrimitiveType.Cube, new Vector3(-.2f,.12f,.08f), new Vector3(.3f,.18f,.43f), dark);
             Part("BootR", PrimitiveType.Cube, new Vector3(.2f,.12f,.08f), new Vector3(.3f,.18f,.43f), dark);
         }
