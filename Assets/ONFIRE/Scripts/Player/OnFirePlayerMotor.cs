@@ -31,6 +31,9 @@ namespace OnFire.Player
             controller = GetComponent<CharacterController>();
         }
 
+        /// <summary>Assigns the active third-person camera used to orient movement.</summary>
+        public void SetCameraTransform(Transform value) => cameraTransform = value;
+
         /// <summary>Called by the mobile input UI or an input adapter.</summary>
         public void SetMoveInput(Vector2 value) => moveInput = Vector2.ClampMagnitude(value, 1f);
 
