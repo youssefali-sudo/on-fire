@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080b13"/><stop offset=".55" stop-color="#1b1015"/><stop offset="1" stop-color="#05070c"/></linearGradient>
+ <linearGradient id="fire" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ff3b16"/><stop offset=".48" stop-color="#ff7a18"/><stop offset="1" stop-color="#ffe08a"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0d2"/><stop offset=".45" stop-color="#9aa5b2"/><stop offset="1" stop-color="#343d4b"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="18" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="round"><rect width="1024" height="1024" rx="190"/></clipPath>
+</defs>
+<g clip-path="url(#round)">
+ <rect width="1024" height="1024" fill="url(#bg)"/>
+ <circle cx="512" cy="425" r="310" fill="#ff4b16" opacity=".12" filter="url(#glow)"/>
+ <path d="M512 110 C440 230 300 235 178 155 C238 292 330 335 420 350 C300 345 185 410 110 525 C255 470 360 485 455 560 C410 455 425 345 512 255 C599 345 614 455 569 560 C664 485 769 470 914 525 C839 410 724 345 604 350 C694 335 786 292 846 155 C724 235 584 230 512 110Z" fill="url(#fire)" stroke="#ffd28b" stroke-width="12" stroke-linejoin="round"/>
+ <path d="M512 300 C452 385 430 475 455 575 C470 635 500 680 512 705 C524 680 554 635 569 575 C594 475 572 385 512 300Z" fill="#fff0c1" opacity=".92" filter="url(#glow)"/>
+ <path d="M512 405 C470 480 475 560 512 615 C549 560 554 480 512 405Z" fill="#ff4a16"/>
+ <path d="M210 650 L290 555 L355 615 L420 565 L512 665 L604 565 L669 615 L734 555 L814 650 L760 850 L264 850Z" fill="#111722" stroke="url(#metal)" stroke-width="18" stroke-linejoin="round"/>
+ <path d="M385 850 L420 715 L512 665 L604 715 L639 850" fill="#202a36" stroke="#d5dbe2" stroke-width="10"/>
+ <path d="M435 740 L512 700 L589 740 L560 815 L512 845 L464 815Z" fill="#b51e19" stroke="#ff9b50" stroke-width="8"/>
+ <path d="M512 728 C485 755 474 777 480 802 C500 790 510 778 512 765 C514 778 524 790 544 802 C550 777 539 755 512 728Z" fill="#ffe1a0"/>
+ <path d="M130 870 H894" stroke="#ff612b" stroke-width="9" opacity=".8"/>
+ <text x="512" y="936" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="92" font-weight="900" letter-spacing="13" fill="#fff0df">ON FIRE</text>
+ <text x="512" y="984" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="8" fill="#ff7841">ISLAND BATTLE</text>
+</g>
+</svg>
