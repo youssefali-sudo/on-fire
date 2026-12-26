@@ -1,6 +1,6 @@
 # ON FIRE
 
-<p align="center"><img src="Assets/ONFIRE/Art/ONFIRE_AppIcon.svg" alt="ON FIRE app icon" width="220"></p>
+<p align="center"><img src="Assets/ONFIRE/Art/ONFIRE_AppIcon_256.png" alt="ON FIRE app icon" width="220"></p>
 
 An original, mobile-first third-person battle-royale game prototype built with Unity.
 
