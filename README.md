@@ -1,5 +1,7 @@
 # ON FIRE
 
+<p align="center"><img src="Assets/ONFIRE/Art/ONFIRE_AppIcon.svg" alt="ON FIRE app icon" width="220"></p>
+
 An original, mobile-first third-person battle-royale game prototype built with Unity.
 
 > ON FIRE uses its own identity and planned assets. It does not copy Free Fire's proprietary maps, characters, branding, interface, audio, or game files.
@@ -14,6 +16,8 @@ An original, mobile-first third-person battle-royale game prototype built with U
 ## Repository status
 
 The repository now contains:
+- Unity 6.0 project baseline, UGUI package dependency, and a first prototype scene set as the build scene.
+- Original editable ON FIRE app icon artwork in SVG format.
 - Player movement and health foundations.
 - Character catalog, outfit selection, and primitive character preview.
 - An original procedural tropical island prototype with named locations, roads, hills, vegetation placeholders, and spawn areas.
