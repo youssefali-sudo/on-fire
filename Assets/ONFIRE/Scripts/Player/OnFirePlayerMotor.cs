@@ -45,18 +45,13 @@ namespace OnFire.Player
 
         private void Update()
         {
-#if ENABLE_LEGACY_INPUT_MANAGER
-            // Editor-only fallback so the prototype can be smoke-tested without touch UI.
-            if (moveInput.sqrMagnitude < 0.001f)
-            {
-                Vector2 keyboardMove = new Vector2(
-                    UnityEngine.Input.GetAxisRaw("Horizontal"),
-                    UnityEngine.Input.GetAxisRaw("Vertical"));
-                if (keyboardMove.sqrMagnitude > 0.001f)
-                    moveInput = Vector2.ClampMagnitude(keyboardMove, 1f);
-            }
+#if UNITY_EDITOR && ENABLE_LEGACY_INPUT_MANAGER
+            // Editor-only keyboard adapter for quick smoke tests.
+            moveInput = Vector2.ClampMagnitude(new Vector2(
+                UnityEngine.Input.GetAxisRaw("Horizontal"),
+                UnityEngine.Input.GetAxisRaw("Vertical")), 1f);
+            sprintHeld = UnityEngine.Input.GetKey(KeyCode.LeftShift);
             if (UnityEngine.Input.GetKeyDown(KeyCode.Space)) QueueJump();
-            sprintHeld = sprintHeld || UnityEngine.Input.GetKey(KeyCode.LeftShift);
 #endif
             Vector3 forward = cameraTransform != null
                 ? Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized
@@ -89,11 +84,6 @@ namespace OnFire.Player
 
             Vector3 velocity = desiredMove * speed + verticalVelocity;
             controller.Move(velocity * Time.deltaTime);
-#if ENABLE_LEGACY_INPUT_MANAGER
-            if (UnityEngine.Input.GetAxisRaw("Horizontal") != 0f || UnityEngine.Input.GetAxisRaw("Vertical") != 0f)
-                moveInput = Vector2.zero;
-            if (!UnityEngine.Input.GetKey(KeyCode.LeftShift)) sprintHeld = false;
-#endif
         }
     }
 }
