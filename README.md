@@ -44,3 +44,11 @@ The repository now contains:
 6. Build and test Android APKs on physical devices.
 
 Do not treat source files committed to GitHub as proof that a build has passed.
+
+
+## Browser version
+- **Live web demo:** https://on-fire-web.vercel.app
+- Source: [web/index.html](web/index.html)
+- This is a lightweight, standalone browser prototype for desktop and mobile. It is separate from the Unity project and does not represent a Unity WebGL build.
+- Desktop controls: WASD / arrow keys to move, Space or click to play; mobile controls: on-screen movement stick and action button.
+- The Vercel production deployment was confirmed as READY. The page could not be independently opened by the web preview checker, so verify it in a normal browser before sharing widely.
