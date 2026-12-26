@@ -1,4 +1,4 @@
-name: Build ON FIRE APK
+name: Build ON FIRE Android Release
 
 on:
   push:
@@ -29,14 +29,14 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build debug APK
+      - name: Build signed release APK
         working-directory: android
-        run: gradle --no-daemon assembleDebug
+        run: gradle --no-daemon assembleRelease
 
-      - name: Upload APK
+      - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
-          name: ON-FIRE-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: ON-FIRE-Release-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
