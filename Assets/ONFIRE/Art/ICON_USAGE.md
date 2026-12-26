@@ -1,9 +1,8 @@
 # ON FIRE App Icon
 
-- Source vector: `ONFIRE_AppIcon.svg` (1024 × 1024).
-- Keep the SVG as the editable master artwork.
-- For Unity Player Settings, export square PNG variants at 1024, 512, 256, 192, and 128 px.
-- Assign the exported PNG to the Android application icon slots in **Project Settings → Player → Android → Icon**.
-- For adaptive Android icons, prepare separate foreground and background layers with safe-zone padding.
+- Editable vector master: `ONFIRE_AppIcon.svg` (1024 × 1024).
+- Committed raster preview: `ONFIRE_AppIcon_256.png` (256 × 256).
+- The PNG is suitable for repository previews and early prototype use. For a production Android release, export the SVG master to 512 px or 1024 px PNG and prepare adaptive foreground/background layers with safe-zone padding.
+- In Unity, open **Project Settings → Player → Android → Icon** and assign the exported PNG to the appropriate icon slots.
 
-The repository currently stores the editable SVG master. Unity's SVG importer/package and Android icon slots have not been configured because the Unity project settings/package manifest are not yet present.
+The project includes the icon assets, but Player Settings icon slots have not been configured or verified in the Unity Editor.
