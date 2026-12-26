@@ -10,7 +10,16 @@ android {
         applicationId 'com.emp.onfire'
         minSdk 23
         targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1.0'
+    }
+
+    buildTypes {
+        release {
+            // Temporary distribution signing for direct installation.
+            // Replace with a private production keystore before store publishing.
+            signingConfig signingConfigs.debug
+            minifyEnabled false
+        }
     }
 }
