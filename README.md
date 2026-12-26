@@ -26,7 +26,7 @@ The repository now contains:
 - Local match countdown and timed practice-match state.
 - Setup and architecture documentation.
 
-**This is still a development prototype, not a finished game.** The Unity project has not yet been imported and compiled in the Unity Editor in this workflow. There is no verified Android APK, final 3D art, complete bot mode, or working LAN/online multiplayer yet.
+**This is still a development prototype, not a finished game.** The Unity project has not yet been compiled or run in the Unity Editor in this workflow. A GitHub Actions source-structure check passes, but it is not a Unity build. There is no verified Android APK, final 3D art, complete bot mode, or working LAN/online multiplayer yet.
 
 ## Key files
 - [Game design](docs/GAME_DESIGN.md)
@@ -36,11 +36,11 @@ The repository now contains:
 - [Character selection setup](Assets/ONFIRE/Docs/CHARACTER_SELECTION_SETUP.md)
 
 ## Next release gates
-1. Create and pin the Unity project version and package manifest.
-2. Add a real test scene and wire player, camera, island, EventSystem, and touch UI.
-3. Compile and fix all Unity errors.
-4. Complete offline practice systems and bot navigation.
-5. Implement and test local Wi-Fi room hosting and synchronization.
-6. Optimize the island and build/test Android APKs on physical devices.
+1. Open the pinned Unity project and resolve any import or compile errors.
+2. Add the EventSystem and finish the touch HUD.
+3. Complete offline practice systems and bot navigation.
+4. Implement and test local Wi-Fi room hosting and synchronization.
+5. Replace placeholder geometry with optimized original 3D art.
+6. Build and test Android APKs on physical devices.
 
 Do not treat source files committed to GitHub as proof that a build has passed.
