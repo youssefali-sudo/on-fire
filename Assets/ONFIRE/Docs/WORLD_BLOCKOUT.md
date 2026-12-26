@@ -1,24 +1,25 @@
-# ON FIRE — World Blockout
+# ON FIRE: ISLAND — World Prototype
 
-The first world pass is a **greybox prototype**, not final art.
+This is an original tropical battle-royale island concept. It is not a copy of a Free Fire map or its protected assets.
 
-## Included
-- A square island floor and two crossing roads.
-- Four named test districts: Harbor, Industrial, Outpost, and Research.
-- Simple block buildings with colliders, concrete cover, spawn markers, and a perimeter boundary.
-- Optional material slots so the scene can be styled without changing code.
+## Current generated layout
+- **Palm Town:** central compact town with multiple low-rise buildings.
+- **Harbor:** warehouses, container props, and a pier on the western coast.
+- **Military Base:** walled compound with watch posts in the southeast.
+- **Airstrip:** runway markings and a hangar in the southern area.
+- **Research Station:** elevated compound near the eastern hills.
+- **Fisherman Village:** smaller coastal settlement.
+- **Radar landmark:** tower and dish on the northern ridge.
+- **Island terrain:** procedural mesh with several raised hill zones, surrounded by a simple ocean surface.
+- **Roads and spawn zones:** prototype route segments and four squad spawn markers.
 
 ## Unity setup
-1. Create a scene and add an empty GameObject named `World`.
-2. Add `OnFireWorldBlockout` from `OnFire.World`.
-3. Leave **Generate On Awake** enabled, or use the component context menu **Generate ON FIRE Blockout**.
-4. Optionally assign materials to Ground, Road, Building, and Accent.
-5. Press Play to generate the prototype geometry.
+1. Add an empty GameObject named `World` to a test scene.
+2. Attach `OnFireWorldBlockout` from namespace `OnFire.World`.
+3. Press Play, or use the component context menu **Generate ON FIRE Island**.
+4. Optionally assign materials for terrain, water, roads, buildings, foliage, and details.
 
-The generated cubes and cylinders use Unity primitive colliders. They are intentionally simple placeholders. Replace them later with original modular environment meshes, terrain, foliage, lighting, and optimized collision meshes.
+## Important prototype limitations
+The current pass uses generated terrain and Unity primitives. It is a playable-layout foundation, not production-ready art. Terrain texture blending, detailed coast/beaches, authored buildings, interior spaces, foliage meshes, lighting, navigation, loot, safe-zone logic, and optimization remain to be implemented and tested in Unity. The roads are blockout geometry and may need height fitting against the terrain mesh.
 
-## Prototype notes
-- The world is approximately 180 × 180 Unity units by default.
-- The two roads cross through the center.
-- District building placement is randomized from a seed for repeatable test layouts.
-- This script does not create networking, loot, weapons, bots, or a finished battle-royale map.
+No Unity compilation or Android build has been performed by this repository update.
